@@ -1,0 +1,44 @@
+<div class="overview-page">
+  <div class="page-header">
+    <h2>Overview</h2>
+
+    <mat-form-field appearance="outline" class="date-filter">
+      <mat-label>Select Date</mat-label>
+      <input
+        matInput
+        [matDatepicker]="picker"
+        [value]="selectedDate"
+        (dateChange)="onDateChange($event.value)"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="picker">
+      </mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <h3 class="section-title">Occupancy</h3>
+
+  <app-occupancy-cards [metrics]="metrics"> </app-occupancy-cards>
+
+  <div class="occupancy-chart-section">
+    <app-occupancy-chart [labels]="occupancyLabels" [values]="occupancyValues">
+    </app-occupancy-chart>
+  </div>
+
+  <h3 class="section-title">Demographics</h3>
+
+  <div class="demographics-grid">
+    <app-demographics
+      [averageMale]="averageMale"
+      [averageFemale]="averageFemale"
+    >
+    </app-demographics>
+
+    <app-demographics-timeline
+      [labels]="demographicsLabels"
+      [maleValues]="maleValues"
+      [femaleValues]="femaleValues"
+    >
+    </app-demographics-timeline>
+  </div>
+</div>

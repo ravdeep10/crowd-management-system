@@ -1,0 +1,52 @@
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.metric-card {
+  padding: 14px;
+  border-radius: 8px;
+  box-shadow: none;
+  background: #ffffff;
+}
+
+.metric-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.metric-value {
+  font-size: 25px;
+  font-weight: 600;
+  color: #171717;
+  margin-bottom: 8px;
+}
+
+.metric-comparison {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #777;
+
+  mat-icon {
+    color: #28b98a;
+    font-size: 17px;
+    width: 17px;
+    height: 17px;
+  }
+
+  mat-icon.negative {
+    color: #df4949;
+  }
+}
+
+@media (max-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

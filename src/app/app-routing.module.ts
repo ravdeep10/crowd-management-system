@@ -11,22 +11,18 @@ const routes: Routes = [
         .then(m => m.AuthModule)
   },
   {
-    path: 'overview',
+    path: '',
     canActivate: [AuthGuard],
     loadChildren: () =>
       import('./features/dashboard/dashboard.module')
         .then(m => m.DashboardModule)
   },
   {
-    path: '',
-    redirectTo: 'overview',
-    pathMatch: 'full'
-  },
-  {
     path: '**',
     redirectTo: 'overview'
   }
 ];
+
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

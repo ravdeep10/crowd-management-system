@@ -1,0 +1,128 @@
+<div class="dashboard-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <mat-icon>rss_feed</mat-icon>
+      </div>
+
+      <span>kloudspot</span>
+
+      <button mat-icon-button class="menu-toggle" aria-label="Toggle sidebar">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sidebar-navigation">
+      <a
+        routerLink="/overview"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-item"
+      >
+        <mat-icon>home</mat-icon>
+        <span>Overview</span>
+      </a>
+
+      <a routerLink="/crowd-entries" routerLinkActive="active" class="nav-item">
+        <mat-icon>open_in_new</mat-icon>
+        <span>Crowd Entries</span>
+      </a>
+    </nav>
+
+    <!-- Logout -->
+    <div class="sidebar-footer">
+      <button mat-button class="logout-button" (click)="logout()">
+        <mat-icon>power_settings_new</mat-icon>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Section -->
+  <main class="main-section">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <span class="header-title">Crowd Solutions</span>
+
+        <span class="header-divider"></span>
+
+        <button
+          mat-stroked-button
+          [matMenuTriggerFor]="siteMenu"
+          class="site-selector"
+          [disabled]="loadingSites || !sites.length"
+        >
+          <mat-icon>location_on</mat-icon>
+
+          {{
+            selectedSite?.name ||
+              (loadingSites ? "Loading sites..." : "No sites available")
+          }}
+
+          <mat-icon>keyboard_arrow_down</mat-icon>
+        </button>
+
+        <mat-menu #siteMenu="matMenu">
+          <button
+            mat-menu-item
+            *ngFor="let site of sites"
+            (click)="selectSite(site)"
+          >
+            {{ site.name }}
+            <span *ngIf="selectedSite?.siteId === site.siteId"> ✓ </span>
+          </button>
+        </mat-menu>
+      </div>
+
+      <div class="header-right">
+        <!-- Language -->
+        <button
+          mat-button
+          [matMenuTriggerFor]="languageMenu"
+          class="language-button"
+        >
+          <span class="language-active">En</span>
+          <mat-icon>keyboard_arrow_down</mat-icon>
+        </button>
+
+        <mat-menu #languageMenu="matMenu">
+          <button mat-menu-item>English</button>
+        </mat-menu>
+
+        <!-- Notifications -->
+        <button
+          mat-icon-button
+          matTooltip="Notifications"
+          class="notification-button"
+        >
+          <mat-icon>notifications_none</mat-icon>
+          <span class="notification-dot"></span>
+        </button>
+
+        <!-- Profile -->
+        <button
+          mat-icon-button
+          [matMenuTriggerFor]="profileMenu"
+          class="profile-button"
+        >
+          <mat-icon>account_circle</mat-icon>
+        </button>
+
+        <mat-menu #profileMenu="matMenu">
+          <button mat-menu-item>Profile</button>
+
+          <button mat-menu-item (click)="logout()">Logout</button>
+        </mat-menu>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <section class="page-content">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>

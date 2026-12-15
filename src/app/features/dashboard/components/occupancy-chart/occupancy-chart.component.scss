@@ -1,0 +1,47 @@
+
+.chart-card {
+  padding: 15px;
+  box-shadow: none;
+  border-radius: 8px;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #999;
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  background: #009b98;
+  border-radius: 50%;
+}
+
+.chart-container {
+  height: 250px;
+  position: relative;
+}
+
+.empty-state {
+  height: 250px;
+  display: grid;
+  place-items: center;
+  color: #999;
+  font-size: 13px;
+}

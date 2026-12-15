@@ -1,0 +1,306 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f6f8;
+}
+
+// Sidebar
+.sidebar {
+  width: 252px;
+  min-width: 252px;
+
+  display: flex;
+  flex-direction: column;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      160deg,
+      #202e2e 0%,
+      #064c49 55%,
+      #202e2e 100%
+    );
+
+  position: relative;
+  overflow: hidden;
+}
+
+.sidebar-brand {
+  height: 70px;
+  padding: 0 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 19px;
+  font-weight: 700;
+
+  position: relative;
+  z-index: 1;
+
+  .brand-logo {
+    display: flex;
+    align-items: center;
+
+    mat-icon {
+      font-size: 27px;
+      width: 27px;
+      height: 27px;
+    }
+  }
+
+  .menu-toggle {
+    margin-left: auto;
+    color: white;
+  }
+}
+
+// Navigation
+.sidebar-navigation {
+  padding: 20px 10px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item {
+  height: 42px;
+  padding: 0 12px;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  color: #e5e9e9;
+  text-decoration: none;
+
+  border-radius: 4px;
+  font-size: 14px;
+
+  transition: background 0.2s;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.30);
+    color: #ffffff;
+
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 5px;
+      bottom: 5px;
+      width: 4px;
+
+      background: #ffffff;
+      border-radius: 5px;
+    }
+  }
+}
+
+// Sidebar Footer
+.sidebar-footer {
+  margin-top: auto;
+  padding: 15px 12px;
+
+  position: relative;
+  z-index: 1;
+
+  .logout-button {
+    color: #ffffff;
+    width: 100%;
+    justify-content: flex-start;
+
+    mat-icon {
+      margin-right: 8px;
+    }
+  }
+}
+
+// Main Section
+.main-section {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// Header
+.top-header {
+  height: 70px;
+  min-height: 70px;
+
+  padding: 0 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.header-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #252525;
+}
+
+.header-divider {
+  height: 25px;
+  width: 1px;
+  background: #d0d0d0;
+}
+
+.site-selector {
+  border-color: #dedede;
+  font-size: 13px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.language-button {
+  border: 1px solid #e5e5e5;
+  border-radius: 22px;
+
+  .language-active {
+    background: #42b5b3;
+    color: white;
+    padding: 7px 9px;
+    border-radius: 50%;
+    font-size: 12px;
+  }
+}
+
+.notification-button {
+  position: relative;
+}
+
+.notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+
+  height: 7px;
+  width: 7px;
+
+  background: #ff5555;
+  border-radius: 50%;
+}
+
+.profile-button {
+  color: #777777;
+}
+
+.page-content {
+  flex: 1;
+  padding: 22px 20px;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+    min-width: 70px;
+  }
+
+  .sidebar-brand {
+    padding: 0 20px;
+
+    > span,
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 0;
+
+    span {
+      display: none;
+    }
+  }
+
+  .sidebar-footer {
+    padding: 10px 5px;
+
+    .logout-button {
+      justify-content: center;
+
+      mat-icon {
+        margin: 0;
+      }
+
+      span {
+        display: none;
+      }
+    }
+  }
+
+  .top-header {
+    padding: 0 12px;
+  }
+
+  .header-left,
+  .header-right {
+    gap: 6px;
+  }
+
+  .header-title {
+    font-size: 12px;
+  }
+
+  .site-selector {
+    font-size: 11px;
+  }
+
+  .page-content {
+    padding: 15px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-divider,
+  .header-title {
+    display: none;
+  }
+
+  .header-right {
+    gap: 2px;
+  }
+}

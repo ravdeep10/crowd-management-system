@@ -1,0 +1,43 @@
+
+<div class="metrics-grid">
+
+  <!-- Occupancy -->
+  <mat-card class="metric-card">
+    <div class="metric-label">Latest Recorded Occupancy</div>
+
+    <div class="metric-value">
+      {{ metrics.liveOccupancy ?? '--' | number:'1.0-1' }}
+    </div>
+
+    <div class="metric-comparison">
+      <span>Hourly average</span>
+    </div>
+  </mat-card>
+
+  <!-- Footfall -->
+  <mat-card class="metric-card">
+    <div class="metric-label">Today's Footfall</div>
+
+    <div class="metric-value">
+      {{ metrics.todayFootfall ?? '--' | number }}
+    </div>
+
+    <div class="metric-comparison">
+      <span>Visitors recorded today</span>
+    </div>
+  </mat-card>
+
+  <!-- Dwell Time -->
+  <mat-card class="metric-card">
+    <div class="metric-label">Avg Dwell Time</div>
+
+    <div class="metric-value">
+      {{ metrics.averageDwellTime ?? '--' }}
+    </div>
+
+    <div class="metric-comparison">
+      <span>Average visitor duration</span>
+    </div>
+  </mat-card>
+
+</div>
