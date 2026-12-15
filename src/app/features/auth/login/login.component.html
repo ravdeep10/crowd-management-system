@@ -1,1 +1,134 @@
-<p>login works!</p>
+<div class="login-page">
+
+  <div class="background-overlay"></div>
+
+  <div class="login-content">
+
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+      <h1>
+        Welcome to the<br />
+        Crowd Management System
+      </h1>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+      <!-- Branding Header -->
+      <div class="brand-header">
+
+        <div class="brand-name">
+          <span class="brand-symbol">◉</span>
+          <span>kloudspot</span>
+        </div>
+
+      </div>
+
+      <!-- Login Form -->
+      <div class="login-form-container">
+
+        <form
+          [formGroup]="loginForm"
+          (ngSubmit)="onSubmit()"
+          autocomplete="on"
+        >
+
+          <!-- Login ID -->
+          <mat-form-field
+            appearance="outline"
+            class="full-width"
+          >
+            <mat-label>Log In</mat-label>
+
+            <input
+              matInput
+              type="text"
+              formControlName="email"
+              autocomplete="username"
+              required
+            />
+
+            <mat-error
+              *ngIf="loginForm.get('email')?.hasError('required')"
+            >
+              Email is required
+            </mat-error>
+
+          </mat-form-field>
+
+          <!-- Password -->
+          <mat-form-field
+            appearance="outline"
+            class="full-width"
+          >
+            <mat-label>Password</mat-label>
+
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              autocomplete="current-password"
+              required
+            />
+
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="togglePasswordVisibility()"
+              [attr.aria-label]="
+                hidePassword ? 'Show password' : 'Hide password'
+              "
+            >
+              <mat-icon>
+                {{ hidePassword ? 'visibility' : 'visibility_off' }}
+              </mat-icon>
+            </button>
+
+            <mat-error
+              *ngIf="loginForm.get('password')?.hasError('required')"
+            >
+              Password is required
+            </mat-error>
+
+          </mat-form-field>
+
+          <!-- API Error -->
+          <div
+            class="error-message"
+            *ngIf="errorMessage"
+            role="alert"
+          >
+            {{ errorMessage }}
+          </div>
+
+          <!-- Login Button -->
+          <button
+            mat-flat-button
+            type="submit"
+            class="login-button"
+            [disabled]="isLoading"
+          >
+
+            <mat-spinner
+              *ngIf="isLoading"
+              diameter="20"
+              color="accent"
+            ></mat-spinner>
+
+            <span *ngIf="!isLoading">
+              Login
+            </span>
+
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

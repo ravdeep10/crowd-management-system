@@ -1,4 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  background: #f5f7fa;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+
+/* Material Login Form Customization */
+
+.login-card {
+
+  .mat-mdc-form-field {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    background-color: #ffffff;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 46px;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    font-size: 11px;
+  }
+
+  .mat-mdc-form-field-icon-suffix {
+    padding-right: 4px;
+  }
+
+  .mat-mdc-icon-button {
+    color: #333333;
+  }
+
+}
