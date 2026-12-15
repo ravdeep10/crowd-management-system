@@ -1,36 +1,32 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
+import { AuthGuard } from './core/guards/auth.guard';
+
 const routes: Routes = [
   {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full'
-  },
-   {
     path: 'login',
     loadChildren: () =>
       import('./features/auth/auth.module')
         .then(m => m.AuthModule)
   },
   {
-    path: 'dashboard',
+    path: 'overview',
+    canActivate: [AuthGuard],
     loadChildren: () =>
       import('./features/dashboard/dashboard.module')
         .then(m => m.DashboardModule)
   },
   {
-    path: 'crowd-entries',
-    loadChildren: () =>
-      import('./features/crowd-entries/crowd-entries.module')
-        .then(m => m.CrowdEntriesModule)
+    path: '',
+    redirectTo: 'overview',
+    pathMatch: 'full'
   },
   {
     path: '**',
-    redirectTo: 'login'
+    redirectTo: 'overview'
   }
 ];
-
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
