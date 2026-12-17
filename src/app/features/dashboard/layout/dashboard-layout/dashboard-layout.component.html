@@ -96,11 +96,12 @@
         <!-- Notifications -->
         <button
           mat-icon-button
-          matTooltip="Notifications"
           class="notification-button"
+          matTooltip="Notifications"
+          (click)="toggleAlerts()"
+          aria-label="Open notifications"
         >
           <mat-icon>notifications_none</mat-icon>
-          <span class="notification-dot"></span>
         </button>
 
         <!-- Profile -->
@@ -126,3 +127,7 @@
     </section>
   </main>
 </div>
+<app-alerts-panel
+  [open]="alertsOpen"
+  (closePanel)="closeAlerts()">
+</app-alerts-panel>

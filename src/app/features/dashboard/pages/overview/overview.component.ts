@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Subject, takeUntil } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 
 import { DashboardService } from '../../services/dashboard.service';
 import { SiteService } from '../../services/site.service';
@@ -8,6 +8,8 @@ import { getUtcRange } from '../../utils/date.util';
 
 import { OccupancyMetrics } from '../../components/occupancy-cards/occupancy-cards.component';
 import { DashboardAnalyticsResponse } from '../../models/analytics.model';
+import { LiveOccupancyEvent } from '../../models/socket-events';
+import { SocketService } from 'src/app/core/services/socket.service';
 
 @Component({
   selector: 'app-overview',
@@ -27,6 +29,14 @@ export class OverviewComponent implements OnInit, OnDestroy {
   maleValues: number[] = [];
   femaleValues: number[] = [];
   demographicsLabels: string[] = [];
+  private subscriptions = new Subscription();
+
+selectedSiteId: string | null = null;
+
+liveOccupancy = 0;
+liveMaleCount = 0;
+liveFemaleCount = 0;
+lastOccupancyUpdate: Date | null = null;
 
   averageMale = 0;
   averageFemale = 0;
@@ -51,6 +61,7 @@ export class OverviewComponent implements OnInit, OnDestroy {
   constructor(
     private dashboardService: DashboardService,
     private siteService: SiteService,
+    private socketService: SocketService
   ) {}
 
   ngOnInit(): void {
@@ -61,8 +72,38 @@ export class OverviewComponent implements OnInit, OnDestroy {
           this.loadDashboard(site.siteId, site.timezone);
         }
       });
+      this.subscribeToLiveOccupancy();
   }
 
+  private subscribeToLiveOccupancy(): void {
+  const siteSubscription = this.siteService.selectedSite$.subscribe(site => {
+    this.selectedSiteId = site?.siteId ?? null;
+  });
+
+  const occupancySubscription =
+    this.socketService.liveOccupancy$.subscribe(
+      (event: LiveOccupancyEvent) => {
+        // Ignore events belonging to another selected site.
+        if (event.siteId !== this.selectedSiteId) {
+          return;
+        }
+
+        this.liveOccupancy = event.siteOccupancy;
+        this.liveMaleCount = event.genderCount.male;
+        this.liveFemaleCount = event.genderCount.female;
+        this.lastOccupancyUpdate = new Date(event.ts);
+
+        // Update the existing occupancy card.
+        this.metrics = {
+          ...this.metrics,
+          liveOccupancy: event.siteOccupancy
+        };
+      }
+    );
+
+  this.subscriptions.add(siteSubscription);
+  this.subscriptions.add(occupancySubscription);
+}
   loadDashboard(siteId: string, timezone: string): void {
     const range = getUtcRange(this.selectedDate, timezone);
 
@@ -159,5 +200,6 @@ export class OverviewComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+    this.subscriptions.unsubscribe();
   }
 }

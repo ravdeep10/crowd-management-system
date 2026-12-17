@@ -1,19 +1,9 @@
 
-<mat-card class="timeline-card">
-
-  <h3>Demographics Analysis</h3>
-
-  <div class="chart-container" *ngIf="labels.length">
-    <canvas
-      baseChart
-      [type]="'line'"
-      [data]="chartData"
-      [options]="chartOptions">
-    </canvas>
-  </div>
-
-  <div class="empty-state" *ngIf="!labels.length">
-    Demographics timeline unavailable.
-  </div>
-
-</mat-card>
+<div class="chart-container">
+  <canvas
+    baseChart
+    [type]="'line'"
+    [data]="lineChartData"
+    [options]="lineChartOptions">
+  </canvas>
+</div>

@@ -1,3 +1,174 @@
+
 <div class="crowd-entries-page">
-  <h2>Crowd Entries</h2>
+
+  <div class="page-heading">
+    <div>
+      <h2>Crowd Entries</h2>
+      <p>View and monitor visitor entry and exit records.</p>
+    </div>
+
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="loadRecords()"
+      [disabled]="loading">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+  </div>
+  <div class="filters-section">
+
+  <mat-form-field appearance="outline">
+    <mat-label>Select date range</mat-label>
+
+    <mat-date-range-input [rangePicker]="picker">
+      <input
+        matStartDate
+        placeholder="Start date"
+        [(ngModel)]="startDate">
+
+      <input
+        matEndDate
+        placeholder="End date"
+        [(ngModel)]="endDate">
+    </mat-date-range-input>
+
+    <mat-datepicker-toggle
+      matIconSuffix matSuffix
+      [for]="picker">
+    </mat-datepicker-toggle>
+
+    <mat-date-range-picker #picker></mat-date-range-picker>
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    color="primary"
+    (click)="applyDateFilter()"
+    [disabled]="!startDate || !endDate || loading">
+    Apply Filter
+  </button>
+
+  <button
+    mat-button
+    (click)="resetDateFilter()"
+    [disabled]="loading">
+    Reset
+  </button>
+
+</div>
+  <div class="table-info">
+    <span>
+      Total Records:
+      <strong>{{ totalRecords | number }}</strong>
+    </span>
+
+    <span *ngIf="selectedSite">
+      {{ selectedSite.name }}
+    </span>
+  </div>
+
+  <mat-card class="table-card">
+
+    <div class="loading-container" *ngIf="loading">
+      <mat-spinner diameter="36"></mat-spinner>
+      <span>Loading crowd entries...</span>
+    </div>
+
+    <div class="error-message" *ngIf="!loading && errorMessage">
+      {{ errorMessage }}
+      <button mat-button color="primary" (click)="loadRecords()">
+        Retry
+      </button>
+    </div>
+
+    <div class="table-container" *ngIf="!loading && !errorMessage">
+
+      <table mat-table [dataSource]="records" class="entries-table">
+
+        <!-- Visitor -->
+        <ng-container matColumnDef="personName">
+          <th mat-header-cell *matHeaderCellDef>Visitor</th>
+          <td mat-cell *matCellDef="let record">
+            <strong>{{ record.personName }}</strong>
+          </td>
+        </ng-container>
+
+        <!-- Gender -->
+        <ng-container matColumnDef="gender">
+          <th mat-header-cell *matHeaderCellDef>Gender</th>
+          <td mat-cell *matCellDef="let record">
+            {{ record.gender | titlecase }}
+          </td>
+        </ng-container>
+
+        <!-- Zone -->
+        <ng-container matColumnDef="zoneName">
+          <th mat-header-cell *matHeaderCellDef>Zone</th>
+          <td mat-cell *matCellDef="let record">
+            {{ record.zoneName }}
+          </td>
+        </ng-container>
+
+        <!-- Severity -->
+        <ng-container matColumnDef="severity">
+          <th mat-header-cell *matHeaderCellDef>Severity</th>
+          <td mat-cell *matCellDef="let record">
+            <span
+              class="severity-badge"
+              [ngClass]="record.severity">
+              {{ record.severity | titlecase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Entry -->
+        <ng-container matColumnDef="entryLocal">
+          <th mat-header-cell *matHeaderCellDef>Entry Time</th>
+          <td mat-cell *matCellDef="let record">
+            {{ record.entryLocal }}
+          </td>
+        </ng-container>
+
+        <!-- Exit -->
+        <ng-container matColumnDef="exitLocal">
+          <th mat-header-cell *matHeaderCellDef>Exit Time</th>
+          <td mat-cell *matCellDef="let record">
+            {{ record.exitLocal || 'Still inside' }}
+          </td>
+        </ng-container>
+
+        <!-- Dwell -->
+        <ng-container matColumnDef="dwellMinutes">
+          <th mat-header-cell *matHeaderCellDef>Dwell Time</th>
+          <td mat-cell *matCellDef="let record">
+            {{ getDwellTime(record.dwellMinutes) }}
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+          <td class="mat-cell empty-state" [attr.colspan]="displayedColumns.length">
+            No crowd entries found for this period.
+          </td>
+        </tr>
+
+      </table>
+    </div>
+
+    <mat-paginator
+      *ngIf="!loading && !errorMessage && totalRecords > 0"
+      [length]="totalRecords"
+      [pageSize]="pageSize"
+      [pageIndex]="pageNumber - 1"
+      [pageSizeOptions]="[10, 25, 50, 100]"
+      (page)="onPageChange($event)"
+      showFirstLastButtons>
+    </mat-paginator>
+
+  </mat-card>
+
 </div>

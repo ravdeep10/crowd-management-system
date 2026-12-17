@@ -1,41 +1,31 @@
 
-<mat-card class="demographics-card">
+<div class="demographics-summary">
 
-  <h3>Chart of Demographics</h3>
+  <div class="demographic-stats">
+    <div class="demographic-stat">
+      <span class="dot male"></span>
+      <span>Male</span>
+      <strong>{{ averageMale | number:'1.1-1' }}</strong>
+    </div>
 
-  <div
-    class="donut-container"
-    *ngIf="averageMale !== null && averageFemale !== null"
-  >
+    <div class="demographic-stat">
+      <span class="dot female"></span>
+      <span>Female</span>
+      <strong>{{ averageFemale | number:'1.1-1' }}</strong>
+    </div>
+  </div>
+
+  <div class="chart-container">
     <canvas
       baseChart
       [type]="'doughnut'"
-      [data]="chartData"
-      [options]="chartOptions">
+      [data]="doughnutChartData"
+      [options]="doughnutChartOptions">
     </canvas>
-
-    <div class="donut-center">
-      <span>Total Crowd</span>
-      <strong>100%</strong>
-    </div>
   </div>
 
-  <div class="empty-state" *ngIf="averageMale === null || averageFemale === null">
-    Demographics data unavailable.
-  </div>
+  <p class="summary-note">
+    Average hourly values during the selected period
+  </p>
 
-  <div class="gender-details">
-    <div>
-      <span class="gender-dot male"></span>
-      <span>Male</span>
-      <strong>{{ averageMale !== null ? averageMale + '%' : '--' }}</strong>
-    </div>
-
-    <div>
-      <span class="gender-dot female"></span>
-      <span>Female</span>
-      <strong>{{ averageFemale !== null ? averageFemale + '%' : '--' }}</strong>
-    </div>
-  </div>
-
-</mat-card>
+</div>

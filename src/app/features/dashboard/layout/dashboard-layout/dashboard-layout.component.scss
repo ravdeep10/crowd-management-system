@@ -304,3 +304,13 @@
     gap: 2px;
   }
 }
+
+
+.notification-button {
+  margin-left: auto;
+  color: #333;
+
+  mat-icon {
+    font-size: 23px;
+  }
+}

@@ -10,13 +10,13 @@ import {
 
 import { Observable, catchError, throwError } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from 'src/environments/environment';
 import { AuthService } from '../services/auth.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
-  private readonly API_URL =
-    'https://hiring-dev.internal.kloudspot.com/api';
+  private readonly API_URL = environment.apiUrl;
 
   constructor(
     private authService: AuthService,

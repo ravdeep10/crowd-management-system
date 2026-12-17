@@ -1,0 +1,58 @@
+
+<div class="alert-backdrop"
+     *ngIf="open"
+     (click)="close()">
+
+  <aside class="alert-drawer"
+         (click)="$event.stopPropagation()">
+
+    <div class="drawer-header">
+      <h2>Alerts</h2>
+
+      <button mat-icon-button
+              aria-label="Close alerts"
+              (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="alert-list">
+
+      <div class="empty-state" *ngIf="alerts.length === 0">
+        <mat-icon>notifications_none</mat-icon>
+        <p>No alerts yet</p>
+        <span>New activity will appear here.</span>
+      </div>
+
+      <div class="alert-card"
+           *ngFor="let alert of alerts"
+           [class.latest-alert]="alert === alerts[0]">
+
+        <div class="alert-date">
+          <span>{{ getEventDate(alert.ts) }}</span>
+          <span>{{ getEventTime(alert.ts) }}</span>
+        </div>
+
+        <div class="alert-person">
+          {{ alert.personName }}
+          {{ alert.direction === 'entry' ? 'Entered' : 'Exited' }}
+        </div>
+
+        <div class="alert-details">
+          <span class="zone-name">
+            <mat-icon>location_on</mat-icon>
+            {{ alert.zoneName }}
+          </span>
+
+          <span class="severity"
+                [ngClass]="alert.severity">
+            {{ alert.severity }}
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+</div>

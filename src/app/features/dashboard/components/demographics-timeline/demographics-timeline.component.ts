@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+
+import { Component, Input, OnChanges } from '@angular/core';
 import { ChartConfiguration } from 'chart.js';
 
 @Component({
@@ -6,61 +7,61 @@ import { ChartConfiguration } from 'chart.js';
   templateUrl: './demographics-timeline.component.html',
   styleUrls: ['./demographics-timeline.component.scss']
 })
-export class DemographicsTimelineComponent {
-
+export class DemographicsTimelineComponent implements OnChanges {
   @Input() labels: string[] = [];
   @Input() maleValues: number[] = [];
   @Input() femaleValues: number[] = [];
 
-  get chartData(): ChartConfiguration<'line'>['data'] {
-    return {
-      labels: this.labels,
-      datasets: [
-        {
-          label: 'Male',
-          data: this.maleValues,
-          borderColor: '#80b7b6',
-          backgroundColor: 'rgba(128,183,182,0.10)',
-          fill: true,
-          tension: 0.35,
-          pointRadius: 0
-        },
-        {
-          label: 'Female',
-          data: this.femaleValues,
-          borderColor: '#a9dfe0',
-          backgroundColor: 'rgba(169,223,224,0.10)',
-          fill: true,
-          tension: 0.35,
-          pointRadius: 0
-        }
-      ]
-    };
-  }
+  lineChartData: ChartConfiguration<'line'>['data'] = {
+    labels: [],
+    datasets: []
+  };
 
-  chartOptions: ChartConfiguration<'line'>['options'] = {
+  lineChartOptions: ChartConfiguration<'line'>['options'] = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'top',
-        align: 'end'
+        display: true,
+        position: 'top'
       }
     },
     scales: {
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Average value'
+        }
+      },
       x: {
         title: {
           display: true,
           text: 'Time'
         }
-      },
-      y: {
-        beginAtZero: true,
-        title: {
-          display: true,
-          text: 'Count'
-        }
       }
     }
   };
+
+  ngOnChanges(): void {
+    this.lineChartData = {
+      labels: this.labels,
+      datasets: [
+        {
+          label: 'Male',
+          data: this.maleValues,
+          borderColor: '#3978F6',
+          backgroundColor: 'rgba(57, 120, 246, 0.10)',
+          tension: 0.35
+        },
+        {
+          label: 'Female',
+          data: this.femaleValues,
+          borderColor: '#E66AA5',
+          backgroundColor: 'rgba(230, 106, 165, 0.10)',
+          tension: 0.35
+        }
+      ]
+    };
+  }
 }

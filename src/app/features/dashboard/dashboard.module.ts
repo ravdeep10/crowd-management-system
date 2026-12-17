@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -24,6 +25,11 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { AlertsPanelComponent } from './components/alerts-panel/alerts-panel.component';
+
+
 
 @NgModule({
   declarations: [
@@ -36,10 +42,12 @@ import { MatInputModule } from '@angular/material/input';
     OccupancyCardsComponent,
     DemographicsComponent,
     DemographicsTimelineComponent,
+    AlertsPanelComponent,
 
   ],
   imports: [
     CommonModule,
+    FormsModule,
     DashboardRoutingModule,
     MatIconModule,
     MatButtonModule,
@@ -52,6 +60,8 @@ import { MatInputModule } from '@angular/material/input';
     MatNativeDateModule,
     MatFormFieldModule,
     MatInputModule,
+    MatTableModule,
+    MatPaginatorModule,
   ],
 })
 export class DashboardModule {}
