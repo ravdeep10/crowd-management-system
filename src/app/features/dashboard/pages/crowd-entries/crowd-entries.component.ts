@@ -36,12 +36,11 @@ export class CrowdEntriesComponent implements OnInit, OnDestroy {
   errorMessage = '';
 
   totalRecords = 0;
-  pageSize = 50;
+  pageSize = 10;
   pageNumber = 1;
 
-  // Initial reporting period: calendar year 2026
   fromUtc = 0;
-toUtc = 0;
+  toUtc = 0;
   startDate: Date | null = new Date(2026, 0, 1);
   endDate: Date | null = new Date(2026, 11, 31);
 

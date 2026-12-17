@@ -50,10 +50,13 @@
     display: flex;
     align-items: center;
 
-    mat-icon {
-      font-size: 27px;
-      width: 27px;
-      height: 27px;
+    img {
+      display: block;
+      height: 52px;
+      width: auto;
+
+      // Logo artwork is dark grey; render it white on the dark sidebar
+      filter: brightness(0) invert(1);
     }
   }
 

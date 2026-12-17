@@ -3,9 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 import { DashboardRoutingModule } from './dashboard-routing.module';
-import { DashboardComponent } from './dashboard/dashboard.component';
 import { OccupancyChartComponent } from './components/occupancy-chart/occupancy-chart.component';
-import { DemographicsChartComponent } from './components/demographics-chart/demographics-chart.component';
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
 import { OverviewComponent } from './pages/overview/overview.component';
 import { CrowdEntriesComponent } from './pages/crowd-entries/crowd-entries.component';
@@ -33,9 +31,7 @@ import { AlertsPanelComponent } from './components/alerts-panel/alerts-panel.com
 
 @NgModule({
   declarations: [
-    DashboardComponent,
     OccupancyChartComponent,
-    DemographicsChartComponent,
     DashboardLayoutComponent,
     OverviewComponent,
     CrowdEntriesComponent,
